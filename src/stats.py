@@ -115,7 +115,7 @@ def two_sample_test(a, b, power=0.80, alpha=0.05):
 
     nd = NormalDist()
     # z_ci is how many standard errors on either side
-    z_ci = nd.inv_cdf(0.975)
+    z_ci = nd.inv_cdf(1 - alpha / 2)
     # how far above the bar must true edge sit for it to be detected (t >= 2) 80% of the time
     z_mde = nd.inv_cdf(1 - alpha / 2) + nd.inv_cdf(power)
 
