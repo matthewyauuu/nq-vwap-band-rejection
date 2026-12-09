@@ -22,7 +22,7 @@ from src.stats import clustered_mean_test, two_sample_test
 ALPHA = 0.01
 POWER = 0.80
 MIN_EFFECT = 0.15
-CONFLUENCE_R = 0.1      # H4: band within 0.1R of prior VAH or VAL
+CONFLUENCE_R = 0.2      # H4: band within 0.2R of prior VAH or VAL
 
 
 def checks(trades, control):

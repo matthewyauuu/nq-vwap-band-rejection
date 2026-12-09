@@ -16,6 +16,6 @@ POWER (alpha 0.01 two-sided, i.e. |t| >= 2.58; power 80%; minimum effect 0.15R n
    H1 rule, mean net R per trade                21357 trades, 1687 sessions        SE 0.0051R   MDE 0.017R   can detect 0.15R? yes
    H2 rule minus random control (paired)        1687 sessions; 31374 control trades SE 0.0052R   MDE 0.018R   can detect 0.15R? yes
    H3 low ADX minus high ADX                    7681 vs 13676 trades; 1571 vs 1687 sessions SE 0.0131R   MDE 0.045R   can detect 0.15R? yes
-   H4 confluent minus other touches             691 vs 19685 trades; 507 vs 1610 sessions SE 0.0307R   MDE 0.105R   can detect 0.15R? yes
+   H4 confluent minus other touches             1411 vs 18965 trades; 817 vs 1610 sessions SE 0.0237R   MDE 0.081R   can detect 0.15R? yes
       (981 trades left out: first session or roll-week Mon-Wed sessions)
    H5 session-open windows minus other times    9820 vs 11537 trades; 1686 vs 1686 sessions SE 0.0113R   MDE 0.039R   can detect 0.15R? yes
