@@ -73,7 +73,7 @@ def value_area(s, bin_size=VA_BIN, share=VA_SHARE):
     total = vol.sum()
     if total <= 0:
         return np.nan, np.nan
-    idx = np.arrange(vol.index.min(), vol.index.max() + 1)
+    idx = np.arange(vol.index.min(), vol.index.max() + 1)
     v = vol.reindex(idx, fill_value=0).to_numpy()
     lo = hi = int(np.argmax(v))
     inside = v[lo]

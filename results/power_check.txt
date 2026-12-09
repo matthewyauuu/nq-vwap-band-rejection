@@ -1,0 +1,21 @@
+Period: development   Sessions: 1807, Kept: 1687, Dropped: 120
+Checks passed.
+
+TRADES (development)
+   kept sessions 1687; sessions with a trade 1687; trades 21357
+   trades per session with a trade: median 12, max 34
+   band-1 12244, band-2 9113; long 10528, short 10829
+   entries by hour (New York): 19:2174 20:2147 21:1577 22:962 23:618 00:476 01:687 02:897 03:1331 04:928 05:645 06:576 07:666 08:951 09:1973 10:1822 11:1042 12:705 13:578 14:594 15:8
+
+SIZE OF 1R AND OF COSTS (known at entry)
+   1R in ticks: median 63.7, 10th percentile 19.3
+   cost per trade in R: median 0.031, 90th percentile 0.104; trades where cost alone exceeds 0.15R: 4.4%
+   spread of net R per trade (SD): 0.735
+
+POWER (alpha 0.01 two-sided, i.e. |t| >= 2.58; power 80%; minimum effect 0.15R net per trade)
+   H1 rule, mean net R per trade                21357 trades, 1687 sessions        SE 0.0051R   MDE 0.017R   can detect 0.15R? yes
+   H2 rule minus random control (paired)        1687 sessions; 31374 control trades SE 0.0052R   MDE 0.018R   can detect 0.15R? yes
+   H3 low ADX minus high ADX                    7681 vs 13676 trades; 1571 vs 1687 sessions SE 0.0131R   MDE 0.045R   can detect 0.15R? yes
+   H4 confluent minus other touches             691 vs 19685 trades; 507 vs 1610 sessions SE 0.0307R   MDE 0.105R   can detect 0.15R? yes
+      (981 trades left out: first session or roll-week Mon-Wed sessions)
+   H5 session-open windows minus other times    9820 vs 11537 trades; 1686 vs 1686 sessions SE 0.0113R   MDE 0.039R   can detect 0.15R? yes
