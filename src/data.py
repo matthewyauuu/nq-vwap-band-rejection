@@ -20,7 +20,7 @@ SESSION_START_HOUR = 18
 SESSION_MINUTES = 23 * 60
 MIN_BARS = 1300
 LAST_BAR_FROM = 22 * 60
-PERIODS = {"development": ("2026-11-28", "2023-11-27"),
+PERIODS = {"development": ("2016-11-28", "2023-11-27"),
            "holdout": ("2023-11-27", "2026-11-25")}
 
 
