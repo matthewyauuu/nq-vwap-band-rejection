@@ -14,3 +14,6 @@ reasons only. At 0.1R: 691 confluent trades, development MDE 0.105R, holdout abo
 - 2026-12-09: Registered H2 (hypotheses/H2_random_control.md). Tests whether the rule's
 signal beats a random fade from the same distance to VWAP. Control: up to 20 random one-minute bars per session in the 19:00-15:00
 window, each session seeded by its own date. No H2 result has been computed.
+- 2026-12-09: Registered H3 (hypotheses/H3_low_adx.md). Tests whether the rule earns more
+when the market isn't trending. ADX is one continuous series across sessions (Wilder smoothing, 28-bar warm-up), read from the last 5-minute bar complete by the signal bar's close. Welch test on per-session means (a session can be in
+both groups). Threshold of 20 is the convention, not fitted. No H3 result has been computed.

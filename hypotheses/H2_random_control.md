@@ -1,7 +1,7 @@
 # H2: The rule's signal beats a random entry in the same zone
 
 **Status:** pre-registered. No result for this hypothesis had been computed when this file was committed.
-**Registered:** the date of the commit that adds this file to 'hypotheses/'
+**Registered:** December 9, 2026
 **Author:** Matthew Yau
 
 The baseline rule, data, cleaning, costs and limitations are in 'H1_baseline_rule.md'. This file only adds what is specific to H2.
