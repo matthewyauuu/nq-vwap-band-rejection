@@ -6,3 +6,11 @@ All five hypotheses have development MDE below 0.15R (H1 0.017R, H2 0.018R, H3 0
 H4 0.105R, H5 0.039R). Scaled to the holdout's expected size, H4's MDE is about 0.16R
 (about 73% power at 0.15R). Hypotheses not yet registered; any change after this point
 is for power reasons only.
+- 2026-12-08: H4 confluence zone widened from 0.1R to 0.2R after the power check, for power
+reasons only. At 0.1R: 691 confluent trades, development MDE 0.105R, holdout about 0.161R
+(about 73% power). At 0.2R: 1,411 confluent trades, development MDE 0.081R, holdout about
+0.124R (about 94% power). No performance figures seen.
+- 2026-12-08: Completed the documentation of H1 hypothesis in hypotheses/H1_baseline_rule.md
+- 2026-12-09: Registered H2 (hypotheses/H2_random_control.md). Tests whether the rule's
+signal beats a random fade from the same distance to VWAP. Control: up to 20 random one-minute bars per session in the 19:00-15:00
+window, each session seeded by its own date. No H2 result has been computed.
