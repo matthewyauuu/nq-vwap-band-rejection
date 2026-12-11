@@ -17,3 +17,7 @@ window, each session seeded by its own date. No H2 result has been computed.
 - 2026-12-09: Registered H3 (hypotheses/H3_low_adx.md). Tests whether the rule earns more
 when the market isn't trending. ADX is one continuous series across sessions (Wilder smoothing, 28-bar warm-up), read from the last 5-minute bar complete by the signal bar's close. Welch test on per-session means (a session can be in
 both groups). Threshold of 20 is the convention, not fitted. No H3 result has been computed.
+- 2026-12-10: Registered H4 (hypotheses/H4_value_area_confluence.md). Tests whether trades
+do better when the band the signal bar touched lines up with the prior session's value
+area: confluent if |band level - nearer of prior VAH and VAL| <= 0.2 x 1R. No H4 result
+has been computed.
