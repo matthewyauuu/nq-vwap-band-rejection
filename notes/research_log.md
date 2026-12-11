@@ -21,3 +21,7 @@ both groups). Threshold of 20 is the convention, not fitted. No H3 result has be
 do better when the band the signal bar touched lines up with the prior session's value
 area: confluent if |band level - nearer of prior VAH and VAL| <= 0.2 x 1R. No H4 result
 has been computed.
+- 2026-12-10: Registered H5 (hypotheses/H5_session_opens.md). Tests whether the rule earns
+a different amount when trades are entered around the major session opens: Asia
+09:00-11:00 Tokyo, London 08:00-10:00 London, NY AM 09:30-11:00 New York, each in local
+time (daylight saving handled by time-zone conversion), judged on the entry bar. No direction predicted, so significant value in either direction counts, holdout must show same sign to be confirmed. No H5 result has been computed.
