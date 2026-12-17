@@ -86,3 +86,6 @@ control (each session's random draws seeded by its own date in the same way), te
 
 - The comparison for band-1 and band-2 trades separately (rule band-1 vs control 0-1σ, rule band-2 vs control 1-2σ)
 - Number of control trades per session
+- Entry distance from VWAP, |close − VWAP| / σ at entry, for both rule and control trades:
+  share of trades in bins of 0.25σ from 0 to 2σ
+- Distance matched comparison: bins are matched on band type and 0.25σ distance. In each bin where both groups have at least 30 trades, the mean net R per trade for rule and control will be computed and compared.

@@ -25,3 +25,4 @@ has been computed.
 a different amount when trades are entered around the major session opens: Asia
 09:00-11:00 Tokyo, London 08:00-10:00 London, NY AM 09:30-11:00 New York, each in local
 time (daylight saving handled by time-zone conversion), judged on the entry bar. No direction predicted, so significant value in either direction counts, holdout must show same sign to be confirmed. No H5 result has been computed.
+- 2026-12-16: Added 2 description-only items to H2: entry distance from VWAP for rule and control trades (0.25σ bins, by band type), and a comparison of mean net R per trade within bins matched on band type and distance.
