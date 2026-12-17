@@ -156,3 +156,39 @@ def random_control(df, n_random=N_RANDOM):
             ex, price, reason, moved = _simulate(side, band, c[k], stop, k + 1, o, h, l, c, vw, sg)
             out.append(_record(s, side, band, k, k, c[k], stop, ex, reason, moved, price))
     return pd.DataFrame(out)
+
+
+def no_stop_net_r(df, trades):
+    """H1 description only: the rule's own entries, but with no stop. Each trade exits only when a
+    bar reaches the live VWAP (at VWAP, or at the open if the bar opens past it) or at the session's
+    last bar. R and cost use the original 1R, so results are comparable with the real rule. Return
+    a Series of net R, aligned with 'trades'."""
+    # One empty slot per trade number
+    out = pd.Series(np.nan, index=trades.index)
+    # day is the trading day, s is the bars for that session
+    for day, s in df.groupby("session", sort=True):
+        # list of numbers corresponding to the trade number
+        # trades' index are the trade number (i.e. trade 50)
+        rows = trades.index[trades["session"] == day]
+        if len(rows) == 0:
+            continue
+        o, h, l, c, vw, sg, m = _arrays(s)
+        n = len(c)
+        for r in rows:
+            # taking information from the trades dataframe
+            side, entry, j = trades.at[r, "side"], trades.at[r, "entry"], trades.at[r, "entry_i"]
+            risk = abs(trades.at[r, "stop"] - entry)
+            # close of the last bar
+            exit_price = c[n-1]
+            for b in range(j + 1, n):
+                # live VWAP as of the last bar
+                target = vw[b - 1]
+                if side == -1 and l[b] <= target:
+                    exit_price = min(o[b], target)
+                    break
+                if side == 1 and h[b] >= target:
+                    exit_price = max(o[b], target)
+                    break
+            # add R of the no stop trade into an empty slot corresponding to the row
+            out[r] = side * (exit_price - entry) / risk - COST_TICKS * TICK / risk
+    return out

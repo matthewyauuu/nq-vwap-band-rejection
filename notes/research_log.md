@@ -30,3 +30,8 @@ time (daylight saving handled by time-zone conversion), judged on the entry bar.
 power check output and all description-only items are fixed from this commit. No script
 has printed a mean, win rate or t-statistic for the rule. Any later change to a registered
 file will be logged and explained.
+- 2026-12-16: Added verdict() to src/stats.py: turns t and the 99% interval into the
+registered four-way verdict (H1-H4 supported only if t >= +2.58; H5 if |t| >= 2.58).
+Self-tests pass. Added no_stop_net_r() to src/rule.py for H1's description-only no-stop
+version: each rule trade replayed with no stop, exiting at the live VWAP or the session's
+last bar, measured with the original 1R and the 2-tick cost.

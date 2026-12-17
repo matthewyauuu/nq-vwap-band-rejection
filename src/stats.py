@@ -160,6 +160,33 @@ def clustered_mean_test(values, groups, power=0.80, alpha=0.05):
             "ci_low": mean - z * se, "ci_high": mean + z * se, "mde": (z + z_power) * se}
 
 
+def verdict(t, ci_low, ci_high, min_effect=0.15, direction="positive", alpha=0.01):
+    """The registered four-way verdict, read from t and the interval (use the interval at the same
+    alpha, e.g. 99% for alpha 0.01.
+
+    direction="positive" (H1-H4): a larger value was predicted. Supported only if t >= +z.
+    direction="either"   (H5):    no direction predicted. Supported if |t| >= z.
+    Returns (verdict, note). The note flags a significant result against the prediction.
+    """
+    z = NormalDist().inv_cdf(1-alpha / 2)
+    m = min_effect
+    if direction == "positive":
+        if t >= z:
+            return ("Supported and worth trading" if ci_low >= m
+                    else "Supported, below the minimum effect"), ""
+        note = "significant in the opposite direction" if t <= -z else ""
+        return ("Not supported, ruled out" if ci_high < m else "Not supported, inconclusive"), note
+    if direction == "either":
+        side = "positive" if t > 0 else "negative"
+        if abs(t) >= z:
+            worth = ci_low >= m or ci_high <= -m
+            return ("Supported and worth trading" if worth else "Supported, below the minimum "
+                                                                "effect"), f"difference is {side}"
+        return ("Not supported, ruled out" if (ci_low > -m and ci_high < m) else "Not supported, "
+                                                                                 "inconclusive"), ""
+    raise ValueError("direction must be 'positive' or 'either'")
+
+
 # Self-test
 if __name__ == "__main__":
     def check(name, got, expected, tol=0.01):
@@ -248,3 +275,25 @@ if __name__ == "__main__":
         # mean 2.5; group sums of deviations: -2 and +2; SE = sqrt(2/1 * 8)/4 = 1.0
         assert abs(a["se"] - 1.0) < 1e-12 and abs(a["t"] - 2.5) < 1e-12
         print("clustered_mean_test: self-tests passed")
+
+
+    def _self_test_verdict():
+        v = lambda *a, **k: verdict(*a, **k)[0]
+        # positive direction, z = 2.576 at alpha 0.01
+        assert v(5.0, 0.20, 0.40) == "Supported and worth trading"
+        assert v(5.0, 0.05, 0.25) == "Supported, below the minimum effect"
+        assert v(5.0, 0.15, 0.30) == "Supported and worth trading"  # lower bound exactly 0.15
+        assert v(1.0, -0.05, 0.10) == "Not supported, ruled out"
+        assert v(1.0, -0.05, 0.20) == "Not supported, inconclusive"
+        assert verdict(-4.0, -0.30, -0.10) == ("Not supported, ruled out",
+                                               "significant in the opposite direction")
+        assert v(2.57, 0.00, 0.20) == "Not supported, inconclusive"  # just below 2.576
+        # no predicted direction (H5)
+        assert v(-5.0, -0.40, -0.20, direction="either") == "Supported and worth trading"
+        assert v(-5.0, -0.25, -0.05, direction="either") == "Supported, below the minimum effect"
+        assert v(1.0, -0.10, 0.10, direction="either") == "Not supported, ruled out"
+        assert v(1.0, -0.20, 0.10, direction="either") == "Not supported, inconclusive"
+        print("verdict: self-tests passed")
+
+    _self_test_clustered()
+    _self_test_verdict()
