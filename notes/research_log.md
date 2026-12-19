@@ -35,3 +35,10 @@ registered four-way verdict (H1-H4 supported only if t >= +2.58; H5 if |t| >= 2.
 Self-tests pass. Added no_stop_net_r() to src/rule.py for H1's description-only no-stop
 version: each rule trade replayed with no stop, exiting at the live VWAP or the session's
 last bar, measured with the original 1R and the 2-tick cost.
+- 2026-12-18: Added scripts/h1_baseline.py. It runs H1's registered test and the
+description-only tables and saves results/H1_<period>.md and
+results/H1_<period>_trades.csv. For the holdout it refuses to run if H1_holdout.md
+already exists. Not yet run on real data.
+- 2026-12-18: Added scripts/h2_control.py. Runs H2's registered paired test (per-session
+rule mean minus control mean, SE = SD of differences / sqrt(sessions). For the
+holdout it refuses to run if H2_holdout.md already exists. Not yet run on real data.
