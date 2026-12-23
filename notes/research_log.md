@@ -42,3 +42,4 @@ already exists. Not yet run on real data.
 - 2026-12-18: Added scripts/h2_control.py. Runs H2's registered paired test (per-session
 rule mean minus control mean, SE = SD of differences / sqrt(sessions). For the
 holdout it refuses to run if H2_holdout.md already exists. Not yet run on real data.
+- 2026-12-22: Added scripts/h3_adx.py. Runs H3's registered test: ADX(14) on 5minute bars read at each signal bar's close, low = below 20; Welch test on per session means (low minus high). Trades without ADX are left out. Not yet run on real data.
