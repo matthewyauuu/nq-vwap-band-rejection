@@ -67,4 +67,5 @@ definitions, test and verdict table. H3 is confirmed only if the holdout t is **
 
 ## 10. Limitation
 
-The threshold of 20 is a convention, not fitted to this data. A different threshold could give a different answer, and other thresholds are not tested.
+- The threshold of 20 is a convention, not fitted to this data. A different threshold could give a different answer, and other thresholds are not tested.
+- ADX includes price jump at rolls.
