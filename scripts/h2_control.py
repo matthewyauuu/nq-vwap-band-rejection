@@ -9,7 +9,7 @@ Set PERIOD below, then run from the project root:
 Writes:
     results/H2_<period>.md                  the test, the verdict and the description-only tables
     results/H2_<period>_sessions.csv        per session: rule mean, control mean, difference
-    results/H2_<period>_control_trades.csv  every control trade, one row each
+    results/H2_<period>_control.csv         every control trade, one row each
 
 For the holdout, the script refuses to run if results/H2_holdout.md already exists,
 because the holdout is run only once.
@@ -38,7 +38,7 @@ def entry_distance(df, trades):
     stop was set from)."""
     # picks out bar at each time
     at_entry = df[["vwap", "sigma"]].reindex(pd.DatetimeIndex(trades["entry_time"]))
-    return (np.abs(trades["entry"].tonumpy() - at_entry["vwap"].tonumpy()) /
+    return (np.abs(trades["entry"].to_numpy() - at_entry["vwap"].to_numpy()) /
             at_entry["sigma"].to_numpy())
 
 
@@ -71,7 +71,7 @@ def main():
     both = rule_day.index.intersection(ctrl_day.index)
     d = rule_day[both] - ctrl_day[both]
 
-    res = clustered_mean_test(d.tonumpy(), np.asarray(both), power=POWER, alpha=ALPHA)
+    res = clustered_mean_test(d.to_numpy(), np.asarray(both), power=POWER, alpha=ALPHA)
     result, note = verdict(res["t"], res["ci_low"], res["ci_high"], MIN_EFFECT, "positive", ALPHA)
     # what t <= -2.58 means for H2
     if note == "significant in the opposite direction":
@@ -83,7 +83,7 @@ def main():
     for b in (1, 2):
         r, c = trades.loc[trades["band"] == b, "net_r"], control.loc[control["band"] == b, "net_r"]
         lines_band.append(f"| {b} | {len(r)} | {r.mean():+.4f} | {len(c)} | {c.mean():+.4f} | "
-                          f"{r.mean() - c.mean()}:+.4f")
+                          f"{r.mean() - c.mean():+.4f} |")
 
     per_session = control.groupby("session").size()
 
@@ -131,6 +131,7 @@ def main():
         f"| Mean of per-session control means | {ctrl_day[both].mean():+.4f} |",
         f"| Mean difference (rule - control) | {res['mean']:+.4f} |",
         f"| Standard error | {res['se']:+.4f} |",
+        f"| t | {res['t']:+.2f} |",
         f"| 99% interval | {res['ci_low']:+.4f} to {res['ci_high']:+.4f} |",
         f"| MDE (80% power) | {res['mde']:.4f} |",
         f"| Verdict | {result}{' (' + note + ')' if note else ''} |",
@@ -143,7 +144,7 @@ def main():
         *lines_band,
         "",
         f"Control trades per session: median {per_session.median():.0f}, min {per_session.min()}"
-        f", max{per_session.max()}",
+        f", max {per_session.max()}",
         "",
         "Entry distance from VWAP, |entry - VWAP| / sigma at the entry bar (share of each"
         " group's trades in that band):",
@@ -151,7 +152,7 @@ def main():
         *lines_dist,
         "",
         f"Distance-matched comparison (bins matched on band and {BIN} sigma distance; only bins "
-        f"with at least {MIN_BIN_TRADES} trade in both groups):",
+        f"with at least {MIN_BIN_TRADES} trades in both groups):",
         "",
         *lines_match,
         "",
@@ -162,7 +163,7 @@ def main():
     text = "\n".join(lines) + "\n"
     out_md.write_text(text, encoding="utf-8")
     pd.DataFrame({"session": both, "rule_mean": rule_day[both].to_numpy(),
-                  "control_mean": ctrl_day[both].tonumpy(), "difference": d.to_numpy()}
+                  "control_mean": ctrl_day[both].to_numpy(), "difference": d.to_numpy()}
                  ).to_csv(RESULTS / f"H2_{PERIOD}_sessions.csv", index=False)
     control.to_csv(RESULTS / f"H2_{PERIOD}_controls.csv", index=False)
     print(text)
