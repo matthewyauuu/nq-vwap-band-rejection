@@ -43,3 +43,6 @@ already exists. Not yet run on real data.
 rule mean minus control mean, SE = SD of differences / sqrt(sessions). For the
 holdout it refuses to run if H2_holdout.md already exists. Not yet run on real data.
 - 2026-12-22: Added scripts/h3_adx.py. Runs H3's registered test: ADX(14) on 5minute bars read at each signal bar's close, low = below 20; Welch test on per session means (low minus high). Trades without ADX are left out. Not yet run on real data.
+- 2026-12-23: Added scripts/h4_confluence.py. Runs H4's registered test: confluent if the
+touched band (as of the bar before the signal bar) is within 0.2R of the prior kept
+session's VAH or VAL. Not yet run on real data.
