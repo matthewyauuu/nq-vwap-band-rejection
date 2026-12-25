@@ -46,3 +46,6 @@ holdout it refuses to run if H2_holdout.md already exists. Not yet run on real d
 - 2026-12-23: Added scripts/h4_confluence.py. Runs H4's registered test: confluent if the
 touched band (as of the bar before the signal bar) is within 0.2R of the prior kept
 session's VAH or VAL. Not yet run on real data.
+- 2026-12-24: Added scripts/h5_sessions.py. Runs H5's registered test: in window if the entry
+bar falls in Asia 09:00-11:00 Tokyo, London 08:00-10:00 London or New York AM 09:30-11:00
+New York. None has been run on real data.
