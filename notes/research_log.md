@@ -49,3 +49,5 @@ session's VAH or VAL. Not yet run on real data.
 - 2026-12-24: Added scripts/h5_sessions.py. Runs H5's registered test: in window if the entry
 bar falls in Asia 09:00-11:00 Tokyo, London 08:00-10:00 London or New York AM 09:30-11:00
 New York. None has been run on real data.
+- 2026-12-24: Project closed. Wrote SUMMARY.md and README.md. No hypothesis was supported on
+development, so the holdout was not run for this strategy. No paper is planned.
