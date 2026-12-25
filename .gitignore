@@ -228,5 +228,8 @@ __marimo__/
 *.parquet
 data/
 
+# Trade lists: large, and can be recreated by running the scripts
+results/*.csv
+
 # PyCharm settings
 .idea/
