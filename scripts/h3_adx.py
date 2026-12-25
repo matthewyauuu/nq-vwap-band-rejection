@@ -59,7 +59,7 @@ def main():
     high_day = t[~t["low_adx"]].groupby("session")["net_r"].mean()
     res = two_sample_test(low_day, high_day, power=POWER, alpha=ALPHA)
     result, note = verdict(res["t"], res["ci_low"], res["ci_high"], MIN_EFFECT, "positive", ALPHA)
-    if note == "signficant in the opposite direction":
+    if note == "significant in the opposite direction":
         note = "high-ADX trades do significantly better"
 
     # description only
